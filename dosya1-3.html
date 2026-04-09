@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje Yönetimi Sınavı - Bölüm 5 & 6</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+
+        body{
+            font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+            background:#0b0d12;
+            min-height:100vh;
+            padding:20px 16px;
+            color:#b8bdd0;
+            overflow-y:auto;
+        }
+
+        body::before{
+            content:'';position:fixed;inset:0;
+            background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.03) 1px,transparent 0);
+            background-size:30px 30px;
+            pointer-events:none;z-index:0;
+        }
+
+        body::after{
+            content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);
+            width:700px;height:400px;
+            background:radial-gradient(ellipse,rgba(0,242,255,0.07) 0%,transparent 70%);
+            pointer-events:none;z-index:0;
+        }
+
+        .container{
+            max-width:760px;margin:0 auto;
+            background:#13161f;
+            border-radius:18px;
+            border:1px solid #1e2230;
+            box-shadow:0 10px 40px rgba(0,0,0,0.6),0 0 40px rgba(0,242,255,0.03);
+            overflow:hidden;position:relative;z-index:1;
+            animation:containerIn 0.5s ease-out;
+        }
+
+        @keyframes containerIn{
+            from{opacity:0;transform:translateY(12px)}
+            to{opacity:1;transform:translateY(0)}
+        }
+
+        .header{
+            background:linear-gradient(135deg,#13161f 0%,#1a1e2b 50%,#13161f 100%);
+            padding:28px 28px 22px;
+            border-bottom:1px solid #1e2230;
+            position:relative;overflow:hidden;
+        }
+
+        .header::after{
+            content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+            background:linear-gradient(90deg,transparent,rgba(0,242,255,0.5),transparent);
+        }
+
+        .header-top{
+            display:flex;align-items:center;justify-content:space-between;
+            margin-bottom:6px;position:relative;
+        }
+
+        .header h1{
+            font-size:1.35em;font-weight:700;color:#ffffff;
+            letter-spacing:-0.3px;
+        }
+
+        .header-section{
+            font-size:0.72em;font-weight:700;
+            color:#00f2ff;background:rgba(0,242,255,0.1);
+            padding:5px 14px;border-radius:20px;
+            border:1px solid rgba(0,242,255,0.25);letter-spacing:0.5px;
+            text-transform:uppercase;
+        }
+
+        .header-sub{
+            font-size:0.82em;color:#6b7280;margin-bottom:20px;
+            position:relative;
+        }
+
+        .progress-row{
+            display:flex;align-items:center;gap:12px;position:relative;
+        }
+
+        .progress-label{
+            font-size:0.75em;color:#6b7280;font-weight:600;
+            min-width:42px;font-variant-numeric:tabular-nums;
+        }
+
+        .progress-label.right{text-align:right;min-width:36px;color:#00f2ff;}
+
+        .progress-track{
+            flex:1;height:5px;background:#0b0d12;
+            border-radius:5px;overflow:hidden;position:relative;
+        }
+
+        .progress-fill{
+            height:100%;width:0%;border-radius:5px;
+            background:linear-gradient(90deg,#00b8c4,#00f2ff);
+            transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
+            position:relative;
+        }
+
+        .progress-fill::after{
+            content:'';position:absolute;right:-1px;top:-2px;
+            width:9px;height:9px;border-radius:50%;
+            background:#ffffff;
+            box-shadow:0 0 12px rgba(0,242,255,0.8);
+            opacity:0;transition:opacity 0.3s;
+        }
+
+        .progress-fill.active::after{opacity:1}
+
+        .quiz-body{
+            padding:28px 28px 24px;
+            max-height:calc(100vh - 200px);
+            overflow-y:auto;
+        }
+
+        .quiz-body::-webkit-scrollbar{width:4px}
+        .quiz-body::-webkit-scrollbar-track{background:transparent}
+        .quiz-body::-webkit-scrollbar-thumb{background:#1e2230;border-radius:4px}
+
+        .q-card{
+            background:#161924;
+            border:1px solid #1e2230;
+            border-radius:14px;padding:26px;
+            transition:border-color 0.3s;
+        }
+
+        .q-meta{
+            display:flex;align-items:center;gap:12px;margin-bottom:18px;
+        }
+
+        .q-num{
+            min-width:38px;height:38px;border-radius:10px;
+            background:linear-gradient(135deg,#00b8c4,#00f2ff);
+            color:#0b0d12;display:flex;align-items:center;justify-content:center;
+            font-weight:800;font-size:0.88em;flex-shrink:0;
+            box-shadow:0 2px 12px rgba(0,242,255,0.25);
+        }
+
+        .q-badge{
+            font-size:0.72em;font-weight:600;
+            padding:4px 10px;border-radius:6px;
+            letter-spacing:0.3px;
+        }
+
+        .q-badge.b1{color:#00f2ff;background:rgba(0,242,255,0.08);border:1px solid rgba(0,242,255,0.15)}
+        .q-badge.b2{color:#00f2ff;background:rgba(0,242,255,0.04);border:1px solid rgba(0,242,255,0.1)}
+
+        .q-text{
+            font-size:1.05em;font-weight:600;color:#e2e8f0;
+            line-height:1.75;margin-bottom:22px;text-align:left;
+        }
+
+        .opts{display:flex;flex-direction:column;gap:8px}
+
+        .opt{
+            padding:13px 16px;border:1px solid #1e2230;
+            border-radius:10px;cursor:pointer;
+            background:#11131a;transition:all 0.2s ease;
+            font-size:0.95em;display:flex;align-items:flex-start;gap:12px;
+            text-align:left;color:#94a3b8;line-height:1.6;
+            position:relative;
+        }
+
+        .opt:hover{
+            border-color:rgba(0,242,255,0.4);background:#161924;
+            color:#cbd5e1;
+        }
+
+        .opt-key{
+            min-width:28px;height:28px;border-radius:7px;
+            background:#1e2230;color:#6b7280;
+            display:flex;align-items:center;justify-content:center;
+            font-weight:700;font-size:0.8em;flex-shrink:0;
+            transition:all 0.2s;
+        }
+
+        .opt:hover .opt-key{background:#00f2ff;color:#0b0d12}
+
+        .opt.sel{
+            border-color:#00f2ff;background:rgba(0,242,255,0.05);
+            color:#e2e8f0;
+        }
+
+        .opt.sel .opt-key{background:#00f2ff;color:#0b0d12;box-shadow:0 0 10px rgba(0,242,255,0.3);}
+
+        .opt.ok{
+            background:rgba(16,185,129,0.08);
+            border-color:rgba(16,185,129,0.4);
+            color:#6ee7b7;animation:popOk 0.35s ease;
+        }
+
+        .opt.ok .opt-key{background:#10b981;color:#fff}
+
+        .opt.no{
+            background:rgba(239,68,68,0.08);
+            border-color:rgba(239,68,68,0.35);
+            color:#fca5a5;animation:shakeNo 0.4s ease;
+        }
+
+        .opt.no .opt-key{background:#ef4444;color:#fff}
+
+        .opt.off{cursor:default;opacity:0.45}
+        .opt.ok.off{opacity:1}
+
+        @keyframes popOk{
+            0%{transform:scale(1)}40%{transform:scale(1.015)}100%{transform:scale(1)}
+        }
+        @keyframes shakeNo{
+            0%,100%{transform:translateX(0)}
+            20%{transform:translateX(-3px)}40%{transform:translateX(3px)}
+            60%{transform:translateX(-2px)}80%{transform:translateX(1px)}
+        }
+
+        .btns{
+            display:flex;justify-content:space-between;align-items:center;
+            margin-top:24px;gap:10px;
+        }
+
+        .btn{
+            border:none;padding:12px 26px;border-radius:10px;
+            font-size:0.95em;font-weight:700;cursor:pointer;
+            transition:all 0.2s;flex:1;max-width:200px;
+        }
+
+        .btn-n{
+            background:linear-gradient(135deg,#00b8c4,#00f2ff);
+            color:#0b0d12;box-shadow:0 2px 14px rgba(0,242,255,0.2);
+        }
+
+        .btn-n:hover:not(:disabled){
+            box-shadow:0 4px 22px rgba(0,242,255,0.4);
+            transform:translateY(-1px);
+        }
+
+        .btn-p{
+            background:#11131a;color:#6b7280;
+            border:1px solid #1e2230;
+        }
+
+        .btn-p:hover:not(:disabled){background:#161924;color:#00f2ff;border-color:rgba(0,242,255,0.3);transform:translateY(-1px)}
+
+        .btn:disabled{
+            opacity:0.3;cursor:not-allowed;transform:none !important;
+            box-shadow:none !important;
+        }
+
+        .results{text-align:center;padding:44px 28px 36px}
+
+        .res-circle{
+            width:160px;height:160px;border-radius:50%;
+            margin:0 auto 26px;display:flex;align-items:center;justify-content:center;
+            font-size:2.5em;font-weight:800;color:#fff;
+            position:relative;
+            animation:scaleUp 0.45s cubic-bezier(0.34,1.56,0.64,1);
+            letter-spacing:-1px;
+        }
+
+        .res-circle::before{
+            content:'';position:absolute;inset:-5px;border-radius:50%;
+            border:2px solid transparent;opacity:0.3;
+        }
+
+        @keyframes scaleUp{
+            from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}
+        }
+
+        .res-circle.ex{background:linear-gradient(135deg,#00b8c4,#00f2ff);color:#0b0d12;box-shadow:0 6px 30px rgba(0,242,255,0.3)}
+        .res-circle.ex::before{border-color:rgba(0,242,255,0.25)}
+
+        .res-circle.gd{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 30px rgba(16,185,129,0.3)}
+        .res-circle.gd::before{border-color:rgba(16,185,129,0.25)}
+
+        .res-circle.av{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 30px rgba(245,158,11,0.3)}
+        .res-circle.av::before{border-color:rgba(245,158,11,0.25)}
+
+        .res-circle.pr{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 30px rgba(239,68,68,0.3)}
+        .res-circle.pr::before{border-color:rgba(239,68,68,0.25)}
+
+        .res-title{font-size:1.8em;font-weight:700;color:#ffffff;margin-bottom:10px}
+
+        .res-stats{
+            display:flex;justify-content:center;gap:16px;
+            margin-bottom:28px;flex-wrap:wrap;
+        }
+
+        .res-stat{
+            text-align:center;padding:14px 20px;
+            background:#13161f;border:1px solid #1e2230;
+            border-radius:12px;min-width:100px;
+        }
+
+        .res-stat-n{font-size:1.5em;font-weight:800;display:block}
+        .res-stat-n.g{color:#10b981}
+        .res-stat-n.r{color:#ef4444}
+        .res-stat-n.m{color:#00f2ff}
+
+        .res-stat-l{font-size:0.72em;color:#6b7280;margin-top:3px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+
+        .res-detail{font-size:1em;color:#94a3b8;margin-bottom:30px;line-height:1.6}
+
+        .btn-r{
+            background:linear-gradient(135deg,#00b8c4,#00f2ff);
+            color:#0b0d12;border:none;padding:13px 34px;border-radius:10px;
+            font-size:1em;font-weight:700;cursor:pointer;
+            transition:all 0.2s;box-shadow:0 2px 14px rgba(0,242,255,0.2);
+        }
+
+        .btn-r:hover{transform:translateY(-1px);box-shadow:0 4px 22px rgba(0,242,255,0.4)}
+
+        .hidden{display:none}
+
+        @media(max-width:768px){
+            body{padding:10px 8px}
+            .container{border-radius:14px}
+            .header{padding:22px 20px 18px}
+            .header h1{font-size:1.15em}
+            .header-section{font-size:0.65em;padding:4px 10px}
+            .quiz-body{padding:20px 18px 18px;max-height:calc(100vh - 160px)}
+            .q-card{padding:20px 16px}
+            .q-num{min-width:34px;height:34px;font-size:0.82em;border-radius:8px}
+            .q-text{font-size:0.95em;margin-bottom:18px}
+            .opt{padding:11px 13px;font-size:0.88em;gap:10px}
+            .opt-key{min-width:24px;height:24px;font-size:0.75em;border-radius:6px}
+            .btn{padding:11px 18px;font-size:0.88em;border-radius:8px}
+            .results{padding:32px 20px 28px}
+            .res-circle{width:130px;height:130px;font-size:2.1em}
+            .res-title{font-size:1.5em}
+            .res-stat{min-width:85px;padding:12px 14px}
+            .res-stat-n{font-size:1.3em}
+        }
+
+        @media(max-width:480px){
+            .header h1{font-size:1.05em}
+            .header-sub{font-size:0.75em}
+            .quiz-body{padding:16px 14px 14px;max-height:calc(100vh - 140px)}
+            .q-text{font-size:0.9em}
+            .opt{font-size:0.84em;padding:10px 11px}
+            .btn{padding:10px 14px;font-size:0.84em}
+            .res-circle{width:115px;height:115px;font-size:1.9em}
+            .res-title{font-size:1.3em}
+            .res-stats{gap:8px}
+            .res-stat{min-width:75px;padding:10px 8px}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <h1>Proje Yönetimi Sınavı</h1>
+                <span class="header-section" id="headerSection">Bölüm 5</span>
+            </div>
+            <div class="header-sub">Çalışma Testi — 20 Soru</div>
+            <div class="progress-row">
+                <span class="progress-label" id="pText">1/20</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="pFill"></div>
+                </div>
+                <span class="progress-label right" id="pPct">5%</span>
+            </div>
+        </div>
+
+        <div id="quizBox" class="quiz-body">
+            <div class="q-card">
+                <div class="q-meta">
+                    <div class="q-num" id="qNum">1</div>
+                    <span class="q-badge b1" id="qBadge">Bölüm 5</span>
+                </div>
+                <div class="q-text" id="qText"></div>
+                <div class="opts" id="qOpts"></div>
+                <div class="btns">
+                    <button class="btn btn-p" id="btnP" onclick="goPrev()" disabled>Önceki</button>
+                    <button class="btn btn-n" id="btnN" onclick="goNext()" disabled>Sonraki</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resBox" class="results hidden">
+            <div class="res-circle" id="resCircle"><span id="resPct"></span></div>
+            <h2 class="res-title" id="resTitle"></h2>
+            <div class="res-stats">
+                <div class="res-stat">
+                    <span class="res-stat-n g" id="sOk">0</span>
+                    <span class="res-stat-l">Doğru</span>
+                </div>
+                <div class="res-stat">
+                    <span class="res-stat-n r" id="sNo">0</span>
+                    <span class="res-stat-l">Yanlış</span>
+                </div>
+                <div class="res-stat">
+                    <span class="res-stat-n m" id="sAll">0</span>
+                    <span class="res-stat-l">Toplam</span>
+                </div>
+            </div>
+            <div class="res-detail" id="resDetail"></div>
+            <button class="btn-r" onclick="restart()">Sınavı Yeniden Başlat</button>
+        </div>
+    </div>
+
+    <script>
+        const Q = [
+            // ── Bölüm 5 (1-10) ──
+            {
+                q: "Proje ağ diyagramlarında faaliyetler arasındaki ilişkinin her zaman \"bir faaliyet bitmeden diğeri başlayamaz\" kuralına uymadığını, gerçek hayatta bekleme sürelerinin olabileceğini ifade eden kavrama ne ad verilir?",
+                o: ["Bolluk (Slack)","Kritik Yol (Critical Path)","Gecikme (Lag)","Erken Bitiş (EF)","Kukla Faaliyet (Dummy)"],
+                c: 2, b: 5
+            },
+            {
+                q: "\"M faaliyetinin başlangıcı ile N faaliyetinin başlangıcı birbirine bağlıdır ve aynı anda başlayabilirler.\" Bu durumu tanımlayan ilişki türü aşağıdakilerden hangisidir?",
+                o: ["Finish to Start (Bitişten Başlangıca)","Start to Finish (Başlangıçtan Bitişe)","Finish to Finish (Bitişten Bitişe)","Start to Start (Başlangıçtan Başlangıca)","Karma Durum"],
+                c: 3, b: 5
+            },
+            {
+                q: "Bir projede \"Prototip çalışması bittikten tam 4 gün sonra Test çalışması da bitmek zorundadır\" şeklinde bir zorunluluk varsa, bu iki faaliyet arasındaki ilişki türü hangisidir?",
+                o: ["Start to Finish (Başlangıçtan Bitişe)","Finish to Finish (Bitişten Bitişe)","Start to Start (Başlangıçtan Başlangıca)","Finish to Start (Bitişten Başlangıca)","Paralel İlişki"],
+                c: 1, b: 5
+            },
+            {
+                q: "\"Test (Testing) faaliyeti başladıktan tam 3 gün sonra, Sistem Dokümantasyonu (System Documentation) faaliyetinin bitmiş olması gerekmektedir.\" Bu ifade hangi ilişki türüne örnektir?",
+                o: ["Bitişten Başlangıca (Finish to Start)","Başlangıçtan Başlangıca (Start to Start)","Başlangıçtan Bitişe (Start to Finish)","Bitişten Bitişe (Finish to Finish)","Karma Durum"],
+                c: 2, b: 5
+            },
+            {
+                q: "Proje ağ diyagramlarında \"Gecikme (Lag)\" süreleri kim tarafından veya nasıl belirlenir?",
+                o: ["Sadece müşteri tarafından belirlenir.","Sadece devlet veya kanunlar tarafından belirlenir.","Proje yöneticisi tarafından belirlenebilir ya da işin doğası gereği zorunlu olabilir.","Sadece kalite kontrol ekibi tarafından belirlenir.","Proje başlatma belgesinde (charter) otomatik olarak atanır."],
+                c: 2, b: 5
+            },
+            {
+                q: "\"Kodlama (Code) faaliyetinin başlangıcından 2 gün sonra Hata Ayıklama (Debug) faaliyeti başlamalı ve yine Kodlama faaliyetinin başlangıcından 4 gün sonra Hata Ayıklama faaliyeti bitmelidir.\" Bu durum hangi kavrama örnektir?",
+                o: ["Sadece Start to Start ilişkisi","Sadece Finish to Finish ilişkisi","Kritik Yol","Karma Durumlar (Mixed relationships)","Bağımsız faaliyetler"],
+                c: 3, b: 5
+            },
+            {
+                q: "Ağ diyagramı çizimlerinde geleneksel ve en temel ilişki türü olan, \"A faaliyeti tamamen bitmeden B faaliyeti başlayamaz\" kuralını ifade eden ilişki aşağıdakilerden hangisidir?",
+                o: ["Start to Start","Finish to Finish","Finish to Start","Start to Finish","Lag"],
+                c: 2, b: 5
+            },
+            {
+                q: "Bir projede, duvarın boyanması faaliyetinin başlaması için, sıva yapılması faaliyetinin bitmesinin ardından sıvının kuruması için 2 gün beklenmesi gerekmektedir. Bu 2 günlük bekleme süresi ağ diyagramında nasıl ifade edilir?",
+                o: ["Faaliyetin kendi süresine (Duration) eklenerek","Faaliyetler arasına 2 günlük bir \"Lag (Gecikme)\" değeri tanımlanarak","Kritik yol değiştirilerek","Ayrı bir \"Kuruma\" faaliyeti eklenerek","Bolluk (Slack) değeri hesaplanarak"],
+                c: 1, b: 5
+            },
+            {
+                q: "Aşağıdakilerden hangisi faaliyetler arası gecikme (lag) kullanılmasının temel nedenlerinden biridir?",
+                o: ["Proje ekibinin dinlenmesini sağlamak","Ağ diyagramını daha karmaşık hale getirmek","Gerçek hayattaki bekleme zorunluluklarını (kuruma, onay bekleme vb.) plana yansıtmak","Proje bütçesini artırmak","Müşteriyi oyalamak"],
+                c: 2, b: 5
+            },
+            {
+                q: "Bir inşaat projesinde \"Temel atma işlemi başladıktan 10 gün sonra, zemin kat kolonlarının dikilmesine de başlanabilir\" durumu, hangi ilişki türü ve parametre ile doğru bir şekilde gösterilir?",
+                o: ["Finish to Start (Lag=10)","Start to Start (Lag=10)","Finish to Finish (Lag=10)","Start to Finish (Lag=10)","Start to Start (Lag=0)"],
+                c: 1, b: 5
+            },
+
+            // ── Bölüm 6 (11-20) ──
+            {
+                q: "Ağ hesaplama sürecinde \"İleriye Doğru Hesaplama (Forward Pass)\" yöntemiyle aşağıdaki değerlerden hangileri bulunur?",
+                o: ["En Geç Başlama (LS) ve En Geç Bitiş (LF)","Sadece Bolluk (Slack)","En Erken Başlama (ES) ve En Erken Bitiş (EF)","Sadece Faaliyet Süresi (Duration)","Sadece Projenin Bütçesi"],
+                c: 2, b: 6
+            },
+            {
+                q: "Bir faaliyetin \"Erken Bitiş (EF)\" zamanı nasıl hesaplanır?",
+                o: ["Geç Bitiş (LF) zamanından faaliyet süresi çıkartılarak","Geç Başlama (LS) zamanına faaliyet süresi eklenerek","Erken Başlama (ES) zamanından faaliyet süresi çıkartılarak","Erken Başlama (ES) zamanına faaliyet süresi eklenerek","Bolluk (Slack) değerine faaliyet süresi eklenerek"],
+                c: 3, b: 6
+            },
+            {
+                q: "\"D\" faaliyetine kendisinden önce \"A\" ve \"B\" faaliyetleri bağlanmaktadır. A faaliyetinin Erken Bitiş (EF) zamanı 12, B faaliyetinin Erken Bitiş (EF) zamanı ise 15'tir. Bu durumda \"D\" faaliyetinin Erken Başlama (ES) zamanı kaç olmalıdır?",
+                o: ["12","15","27","3","0"],
+                c: 1, b: 6
+            },
+            {
+                q: "Ağ hesaplama sürecinde \"Geriye Doğru Hesaplama (Backward Pass)\" yapılırken aşağıdaki sorulardan hangisine cevap aranır?",
+                o: ["Faaliyet en erken ne zaman başlayabilir? (ES)","Faaliyet en erken ne zaman bitebilir? (EF)","Faaliyet en geç ne zaman başlayabilir? (LS)","Faaliyetin tahmini maliyeti nedir?","Projenin toplam süresi nedir?"],
+                c: 2, b: 6
+            },
+            {
+                q: "Bir faaliyetin \"Geç Başlama (LS)\" zamanı nasıl hesaplanır?",
+                o: ["Geç Bitiş (LF) zamanından faaliyet süresi çıkartılarak","Geç Bitiş (LF) zamanına faaliyet süresi eklenerek","Erken Bitiş (EF) zamanından faaliyet süresi çıkartılarak","Erken Başlama (ES) zamanına faaliyet süresi eklenerek","Geç Bitiş (LF) ile Erken Bitiş (EF) toplanarak"],
+                c: 0, b: 6
+            },
+            {
+                q: "\"X\" faaliyeti bittikten sonra kendisinden \"Y\" ve \"Z\" faaliyetlerine ok gitmektedir (geriye hesaplama yapıyoruz). Y faaliyetinin Geç Başlama (LS) zamanı 20, Z faaliyetinin Geç Başlama (LS) zamanı ise 18'dir. Bu durumda \"X\" faaliyetinin Geç Bitiş (LF) zamanı kaç olmalıdır?",
+                o: ["20","18","38","2","0"],
+                c: 1, b: 6
+            },
+            {
+                q: "Bir faaliyetin Bolluk (Slack/Float) değerini hesaplamak için kullanılabilecek doğru formül aşağıdakilerden hangisidir?",
+                o: ["SL = ES - EF","SL = LF - ES","SL = LS - LF","SL = LS - ES veya SL = LF - EF","SL = ES + LS"],
+                c: 3, b: 6
+            },
+            {
+                q: "Bir projede \"Kritik Yol\" üzerinde yer alan tüm faaliyetlerin Bolluk (Slack) değeri hakkında aşağıdaki ifadelerden hangisi her zaman doğrudur?",
+                o: ["Bolluk değeri her zaman faaliyet süresine eşittir.","Bolluk değeri projeden projeye değişir ancak asla sıfır olmaz.","Bolluk değeri her zaman sıfırdır (SL = 0).","Bolluk değeri her zaman pozitiftir.","Bolluk değeri, öncül faaliyetlerin süresi toplamıdır."],
+                c: 2, b: 6
+            },
+            {
+                q: "Bir faaliyetin Erken Başlama (ES) zamanı 5, faaliyet süresi (Duration) 8, Geç Bitiş (LF) zamanı ise 17'dir. Bu faaliyetin Bolluk (Slack) değeri kaçtır? (Çözüm İpucu: Önce EF'yi bul, sonra LF'den çıkar veya LS'yi bul, sonra ES'den çıkar)",
+                o: ["4","12","8","0","9"],
+                c: 0, b: 6
+            },
+            {
+                q: "İleriye doğru hesaplama (Forward Pass) yaparken, bir faaliyete birden fazla ok (öncül faaliyet) geliyorsa, o faaliyetin Erken Başlama (ES) değerini belirlemek için hangi kural uygulanır?",
+                o: ["Gelen öncül faaliyetlerin EF değerleri toplanır.","Gelen öncül faaliyetlerin EF değerlerinden EN KÜÇÜK (Minimum) olanı seçilir.","Gelen öncül faaliyetlerin EF değerlerinden EN BÜYÜK (Maksimum) olanı seçilir.","Gelen öncül faaliyetlerin sürelerinin ortalaması alınır.","Proje yöneticisinin inisiyatifine bırakılır."],
+                c: 2, b: 6
+            }
+        ];
+
+        let cur = 0, score = 0, picked = -1, done = false;
+        let ans = Array(Q.length).fill(null);
+        let shuf = Array(Q.length).fill(null);
+
+        function mix(arr, ci) {
+            const m = arr.map((v, i) => ({ v, i }));
+            for (let i = m.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [m[i], m[j]] = [m[j], m[i]];
+            }
+            return { s: m.map(x => x.v), nc: m.findIndex(x => x.i === ci) };
+        }
+
+        function show() {
+            const q = Q[cur];
+            let so, nc;
+
+            if (!shuf[cur]) {
+                const r = mix(q.o, q.c);
+                shuf[cur] = { s: r.s, nc: r.nc };
+                so = r.s; nc = r.nc;
+            } else {
+                so = shuf[cur].s; nc = shuf[cur].nc;
+            }
+
+            document.getElementById('headerSection').textContent = 'Bölüm ' + q.b;
+            document.getElementById('qNum').textContent = cur + 1;
+
+            const badge = document.getElementById('qBadge');
+            badge.textContent = 'Bölüm ' + q.b;
+            badge.className = 'q-badge ' + (q.b === 5 ? 'b1' : 'b2');
+
+            document.getElementById('qText').textContent = q.q;
+
+            const box = document.getElementById('qOpts');
+            box.innerHTML = '';
+
+            so.forEach((opt, i) => {
+                const d = document.createElement('div');
+                d.className = 'opt';
+
+                if (ans[cur] !== null) {
+                    d.classList.add('off');
+                    if (i === nc) d.classList.add('ok');
+                    else if (i === ans[cur] && i !== nc) d.classList.add('no');
+                } else {
+                    d.onclick = () => pick(i, nc);
+                }
+
+                if (i === ans[cur]) d.classList.add('sel');
+
+                d.innerHTML = `<span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+                box.appendChild(d);
+            });
+
+            const pct = Math.round(((cur + 1) / Q.length) * 100);
+            const fill = document.getElementById('pFill');
+            fill.style.width = pct + '%';
+            fill.className = 'progress-fill' + (pct > 0 ? ' active' : '');
+            document.getElementById('pText').textContent = (cur + 1) + '/' + Q.length;
+            document.getElementById('pPct').textContent = pct + '%';
+
+            document.getElementById('btnN').disabled = ans[cur] === null;
+            document.getElementById('btnP').disabled = cur === 0;
+        }
+
+        function pick(i, ci) {
+            if (done || ans[cur] !== null) return;
+            picked = i;
+            ans[cur] = i;
+            const opts = document.querySelectorAll('.opt');
+            opts.forEach(o => o.classList.remove('sel'));
+            opts[i].classList.add('sel');
+
+            setTimeout(() => {
+                done = true;
+                opts.forEach((o, idx) => {
+                    o.classList.add('off');
+                    if (idx === ci) o.classList.add('ok');
+                    else if (idx === picked && idx !== ci) o.classList.add('no');
+                });
+                if (picked === ci) score++;
+                document.getElementById('btnN').disabled = false;
+            }, 350);
+        }
+
+        function goNext() {
+            cur++;
+            if (cur < Q.length) { done = false; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            else results();
+        }
+
+        function goPrev() {
+            if (cur > 0) { cur--; done = ans[cur] !== null; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function results() {
+            document.getElementById('quizBox').classList.add('hidden');
+            document.getElementById('resBox').classList.remove('hidden');
+
+            const pct = Math.round((score / Q.length) * 100);
+            const wrong = Q.length - score;
+            const circle = document.getElementById('resCircle');
+
+            document.getElementById('resPct').textContent = pct + '%';
+            document.getElementById('sOk').textContent = score;
+            document.getElementById('sNo').textContent = wrong;
+            document.getElementById('sAll').textContent = Q.length;
+            document.getElementById('resDetail').textContent =
+                Q.length + ' sorudan ' + score + ' tanesini doğru cevapladınız.';
+
+            if (pct >= 90) { circle.className = 'res-circle ex'; document.getElementById('resTitle').textContent = 'Mükemmel!'; }
+            else if (pct >= 70) { circle.className = 'res-circle gd'; document.getElementById('resTitle').textContent = 'Çok İyi!'; }
+            else if (pct >= 50) { circle.className = 'res-circle av'; document.getElementById('resTitle').textContent = 'Fena Değil'; }
+            else { circle.className = 'res-circle pr'; document.getElementById('resTitle').textContent = 'Geliştirme Gerekli'; }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restart() {
+            cur = 0; score = 0; picked = -1; done = false;
+            ans = Array(Q.length).fill(null);
+            shuf = Array(Q.length).fill(null);
+            document.getElementById('resBox').classList.add('hidden');
+            document.getElementById('quizBox').classList.remove('hidden');
+            show();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        show();
+    </script>
+</body>
+</html>

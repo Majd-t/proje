@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje Yönetimi Sınavı - Yeni Dosya (Bölüm 3 & 4)</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+
+        body{
+            font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+            /* لون خلفية جديد: جرافيتي / أزرق رمادي داكن */
+            background:#0b0f19;
+            min-height:100vh;
+            padding:20px 16px;
+            color:#9ca3af;
+            overflow-y:auto;
+        }
+
+        body::before{
+            content:'';position:fixed;inset:0;
+            background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.03) 1px,transparent 0);
+            background-size:30px 30px;
+            pointer-events:none;z-index:0;
+        }
+
+        body::after{
+            content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);
+            width:700px;height:400px;
+            /* توهج باللون الأزرق الكهربائي */
+            background:radial-gradient(ellipse,rgba(59,130,246,0.08) 0%,transparent 70%);
+            pointer-events:none;z-index:0;
+        }
+
+        .container{
+            max-width:760px;margin:0 auto;
+            background:#111827;
+            border-radius:18px;
+            border:1px solid #1f2937;
+            box-shadow:0 10px 40px rgba(0,0,0,0.6),0 0 40px rgba(59,130,246,0.04);
+            overflow:hidden;position:relative;z-index:1;
+            animation:containerIn 0.5s ease-out;
+        }
+
+        @keyframes containerIn{
+            from{opacity:0;transform:translateY(12px)}
+            to{opacity:1;transform:translateY(0)}
+        }
+
+        /* ─── الرأس ─── */
+        .header{
+            background:linear-gradient(135deg,#111827 0%,#1f2937 50%,#111827 100%);
+            padding:28px 28px 22px;
+            border-bottom:1px solid #1f2937;
+            position:relative;overflow:hidden;
+        }
+
+        .header::after{
+            content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+            background:linear-gradient(90deg,transparent,rgba(59,130,246,0.5),transparent);
+        }
+
+        .header-top{
+            display:flex;align-items:center;justify-content:space-between;
+            margin-bottom:6px;position:relative;
+        }
+
+        .header h1{
+            font-size:1.35em;font-weight:700;color:#ffffff;
+            letter-spacing:-0.3px;
+        }
+
+        .header-section{
+            font-size:0.72em;font-weight:700;
+            color:#60a5fa;background:rgba(59,130,246,0.1);
+            padding:5px 14px;border-radius:20px;
+            border:1px solid rgba(59,130,246,0.25);letter-spacing:0.5px;
+            text-transform:uppercase;
+        }
+
+        .header-sub{
+            font-size:0.82em;color:#6b7280;margin-bottom:20px;
+            position:relative;
+        }
+
+        .progress-row{
+            display:flex;align-items:center;gap:12px;position:relative;
+        }
+
+        .progress-label{
+            font-size:0.75em;color:#6b7280;font-weight:600;
+            min-width:42px;font-variant-numeric:tabular-nums;
+        }
+
+        .progress-label.right{text-align:right;min-width:36px;color:#60a5fa;}
+
+        .progress-track{
+            flex:1;height:5px;background:#0b0f19;
+            border-radius:5px;overflow:hidden;position:relative;
+        }
+
+        .progress-fill{
+            height:100%;width:0%;border-radius:5px;
+            background:linear-gradient(90deg,#2563eb,#60a5fa);
+            transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
+            position:relative;
+        }
+
+        .progress-fill::after{
+            content:'';position:absolute;right:-1px;top:-2px;
+            width:9px;height:9px;border-radius:50%;
+            background:#ffffff;
+            box-shadow:0 0 12px rgba(96,165,250,0.8);
+            opacity:0;transition:opacity 0.3s;
+        }
+
+        .progress-fill.active::after{opacity:1}
+
+        /* ─── منطقة الاختبار ─── */
+        .quiz-body{
+            padding:28px 28px 24px;
+            max-height:calc(100vh - 200px);
+            overflow-y:auto;
+        }
+
+        .quiz-body::-webkit-scrollbar{width:4px}
+        .quiz-body::-webkit-scrollbar-track{background:transparent}
+        .quiz-body::-webkit-scrollbar-thumb{background:#1f2937;border-radius:4px}
+
+        .q-card{
+            background:#161f33;
+            border:1px solid #1f2937;
+            border-radius:14px;padding:26px;
+            transition:border-color 0.3s;
+        }
+
+        .q-meta{
+            display:flex;align-items:center;gap:12px;margin-bottom:18px;
+        }
+
+        .q-num{
+            min-width:38px;height:38px;border-radius:10px;
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:#ffffff;display:flex;align-items:center;justify-content:center;
+            font-weight:800;font-size:0.88em;flex-shrink:0;
+            box-shadow:0 2px 12px rgba(59,130,246,0.3);
+        }
+
+        .q-badge{
+            font-size:0.72em;font-weight:600;
+            padding:4px 10px;border-radius:6px;
+            letter-spacing:0.3px;
+        }
+
+        .q-badge.b1{color:#60a5fa;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15)}
+        .q-badge.b2{color:#38bdf8;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.15)}
+
+        .q-text{
+            font-size:1.05em;font-weight:600;color:#f3f4f6;
+            line-height:1.75;margin-bottom:22px;text-align:left;
+        }
+
+        /* ─── الخيارات ─── */
+        .opts{display:flex;flex-direction:column;gap:8px}
+
+        .opt{
+            padding:13px 16px;border:1px solid #1f2937;
+            border-radius:10px;cursor:pointer;
+            background:#111827;transition:all 0.2s ease;
+            font-size:0.95em;display:flex;align-items:flex-start;gap:12px;
+            text-align:left;color:#9ca3af;line-height:1.6;
+            position:relative;
+        }
+
+        .opt:hover{
+            border-color:rgba(59,130,246,0.4);background:#161f33;
+            color:#d1d5db;
+        }
+
+        .opt-key{
+            min-width:28px;height:28px;border-radius:7px;
+            background:#1f2937;color:#60a5fa;
+            display:flex;align-items:center;justify-content:center;
+            font-weight:700;font-size:0.8em;flex-shrink:0;
+            transition:all 0.2s;
+        }
+
+        .opt:hover .opt-key{background:#3b82f6;color:#ffffff}
+
+        .opt.sel{
+            border-color:#3b82f6;background:rgba(59,130,246,0.05);
+            color:#f3f4f6;
+        }
+
+        .opt.sel .opt-key{background:#3b82f6;color:#ffffff;box-shadow:0 0 10px rgba(59,130,246,0.4);}
+
+        /* ── الألوان الخضراء والحمراء ── */
+        .opt.ok{
+            background:rgba(16,185,129,0.08);
+            border-color:rgba(16,185,129,0.4);
+            color:#6ee7b7;animation:popOk 0.35s ease;
+        }
+        .opt.ok .opt-key{background:#10b981;color:#fff}
+
+        .opt.no{
+            background:rgba(239,68,68,0.08);
+            border-color:rgba(239,68,68,0.35);
+            color:#fca5a5;animation:shakeNo 0.4s ease;
+        }
+        .opt.no .opt-key{background:#ef4444;color:#fff}
+
+        .opt.off{cursor:default;opacity:0.45}
+        .opt.ok.off{opacity:1}
+
+        @keyframes popOk{
+            0%{transform:scale(1)}40%{transform:scale(1.015)}100%{transform:scale(1)}
+        }
+        @keyframes shakeNo{
+            0%,100%{transform:translateX(0)}
+            20%{transform:translateX(-3px)}40%{transform:translateX(3px)}
+            60%{transform:translateX(-2px)}80%{transform:translateX(1px)}
+        }
+
+        /* ─── الأزرار ─── */
+        .btns{
+            display:flex;justify-content:space-between;align-items:center;
+            margin-top:24px;gap:10px;
+        }
+
+        .btn{
+            border:none;padding:12px 26px;border-radius:10px;
+            font-size:0.95em;font-weight:700;cursor:pointer;
+            transition:all 0.2s;flex:1;max-width:200px;
+        }
+
+        .btn-n{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:#ffffff;box-shadow:0 2px 14px rgba(59,130,246,0.25);
+        }
+
+        .btn-n:hover:not(:disabled){
+            box-shadow:0 4px 22px rgba(59,130,246,0.4);
+            transform:translateY(-1px);
+        }
+
+        .btn-p{
+            background:#111827;color:#6b7280;
+            border:1px solid #1f2937;
+        }
+
+        .btn-p:hover:not(:disabled){background:#161f33;color:#60a5fa;border-color:rgba(59,130,246,0.3);transform:translateY(-1px)}
+
+        .btn:disabled{
+            opacity:0.3;cursor:not-allowed;transform:none !important;
+            box-shadow:none !important;
+        }
+
+        /* ─── النتائج ─── */
+        .results{text-align:center;padding:44px 28px 36px}
+
+        .res-circle{
+            width:160px;height:160px;border-radius:50%;
+            margin:0 auto 26px;display:flex;align-items:center;justify-content:center;
+            font-size:2.5em;font-weight:800;color:#fff;
+            position:relative;
+            animation:scaleUp 0.45s cubic-bezier(0.34,1.56,0.64,1);
+            letter-spacing:-1px;
+        }
+
+        .res-circle::before{
+            content:'';position:absolute;inset:-5px;border-radius:50%;
+            border:2px solid transparent;opacity:0.3;
+        }
+
+        @keyframes scaleUp{
+            from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}
+        }
+
+        .res-circle.ex{background:linear-gradient(135deg,#2563eb,#3b82f6);box-shadow:0 6px 30px rgba(59,130,246,0.3)}
+        .res-circle.ex::before{border-color:rgba(59,130,246,0.25)}
+
+        .res-circle.gd{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 30px rgba(16,185,129,0.3)}
+        .res-circle.gd::before{border-color:rgba(16,185,129,0.25)}
+
+        .res-circle.av{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 30px rgba(245,158,11,0.3)}
+        .res-circle.av::before{border-color:rgba(245,158,11,0.25)}
+
+        .res-circle.pr{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 30px rgba(239,68,68,0.3)}
+        .res-circle.pr::before{border-color:rgba(239,68,68,0.25)}
+
+        .res-title{font-size:1.8em;font-weight:700;color:#ffffff;margin-bottom:10px}
+
+        .res-stats{
+            display:flex;justify-content:center;gap:16px;
+            margin-bottom:28px;flex-wrap:wrap;
+        }
+
+        .res-stat{
+            text-align:center;padding:14px 20px;
+            background:#111827;border:1px solid #1f2937;
+            border-radius:12px;min-width:100px;
+        }
+
+        .res-stat-n{font-size:1.5em;font-weight:800;display:block}
+        .res-stat-n.g{color:#10b981}
+        .res-stat-n.r{color:#ef4444}
+        .res-stat-n.m{color:#60a5fa}
+
+        .res-stat-l{font-size:0.72em;color:#6b7280;margin-top:3px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+
+        .res-detail{font-size:1em;color:#9ca3af;margin-bottom:30px;line-height:1.6}
+
+        .btn-r{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:#ffffff;border:none;padding:13px 34px;border-radius:10px;
+            font-size:1em;font-weight:700;cursor:pointer;
+            transition:all 0.2s;box-shadow:0 2px 14px rgba(59,130,246,0.25);
+        }
+
+        .btn-r:hover{transform:translateY(-1px);box-shadow:0 4px 22px rgba(59,130,246,0.4)}
+
+        .hidden{display:none}
+
+        /* ─── المتجاوب ─── */
+        @media(max-width:768px){
+            body{padding:10px 8px}
+            .container{border-radius:14px}
+            .header{padding:22px 20px 18px}
+            .header h1{font-size:1.15em}
+            .header-section{font-size:0.65em;padding:4px 10px}
+            .quiz-body{padding:20px 18px 18px;max-height:calc(100vh - 160px)}
+            .q-card{padding:20px 16px}
+            .q-num{min-width:34px;height:34px;font-size:0.82em;border-radius:8px}
+            .q-text{font-size:0.95em;margin-bottom:18px}
+            .opt{padding:11px 13px;font-size:0.88em;gap:10px}
+            .opt-key{min-width:24px;height:24px;font-size:0.75em;border-radius:6px}
+            .btn{padding:11px 18px;font-size:0.88em;border-radius:8px}
+            .results{padding:32px 20px 28px}
+            .res-circle{width:130px;height:130px;font-size:2.1em}
+            .res-title{font-size:1.5em}
+            .res-stat{min-width:85px;padding:12px 14px}
+            .res-stat-n{font-size:1.3em}
+        }
+
+        @media(max-width:480px){
+            .header h1{font-size:1.05em}
+            .header-sub{font-size:0.75em}
+            .quiz-body{padding:16px 14px 14px;max-height:calc(100vh - 140px)}
+            .q-text{font-size:0.9em}
+            .opt{font-size:0.84em;padding:10px 11px}
+            .btn{padding:10px 14px;font-size:0.84em}
+            .res-circle{width:115px;height:115px;font-size:1.9em}
+            .res-title{font-size:1.3em}
+            .res-stats{gap:8px}
+            .res-stat{min-width:75px;padding:10px 8px}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <h1>Proje Yönetimi Sınavı</h1>
+                <span class="header-section" id="headerSection">Bölüm 3</span>
+            </div>
+            <div class="header-sub">Çalışma Testi — 20 Soru (Yeni Dosya)</div>
+            <div class="progress-row">
+                <span class="progress-label" id="pText">1/20</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="pFill"></div>
+                </div>
+                <span class="progress-label right" id="pPct">5%</span>
+            </div>
+        </div>
+
+        <div id="quizBox" class="quiz-body">
+            <div class="q-card">
+                <div class="q-meta">
+                    <div class="q-num" id="qNum">1</div>
+                    <span class="q-badge b1" id="qBadge">Bölüm 3</span>
+                </div>
+                <div class="q-text" id="qText"></div>
+                <div class="opts" id="qOpts"></div>
+                <div class="btns">
+                    <button class="btn btn-p" id="btnP" onclick="goPrev()" disabled>Önceki</button>
+                    <button class="btn btn-n" id="btnN" onclick="goNext()" disabled>Sonraki</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resBox" class="results hidden">
+            <div class="res-circle" id="resCircle"><span id="resPct"></span></div>
+            <h2 class="res-title" id="resTitle"></h2>
+            <div class="res-stats">
+                <div class="res-stat">
+                    <span class="res-stat-n g" id="sOk">0</span>
+                    <span class="res-stat-l">Doğru</span>
+                </div>
+                <div class="res-stat">
+                    <span class="res-stat-n r" id="sNo">0</span>
+                    <span class="res-stat-l">Yanlış</span>
+                </div>
+                <div class="res-stat">
+                    <span class="res-stat-n m" id="sAll">0</span>
+                    <span class="res-stat-l">Toplam</span>
+                </div>
+            </div>
+            <div class="res-detail" id="resDetail"></div>
+            <button class="btn-r" onclick="restart()">Sınavı Yeniden Başlat</button>
+        </div>
+    </div>
+
+    <script>
+        const Q = [
+            // ── Bölüm 3 (1-10) ──
+            {
+                q: "Proje risk yönetimi felsefesi dikkate alındığında, aşağıdaki ifadelerden hangisi doğrudur?",
+                o: ["Sorunlar ortaya çıktıktan sonra tepki vermeye odaklanan reaktif bir yaklaşımdır.","Sadece projeyi finanse eden sponsorun sorumluluğundadır.","Sürprizleri azaltmayı amaçlayan, sorunlar oluşmadan önce önlem alan proaktif bir yaklaşımdır.","Proje bütçesini düşürmek için riskleri görmezden gelmeyi tavsiye eder.","Sadece inşaat projelerinde uygulanması zorunludur."],
+                c: 2, b: 3
+            },
+            {
+                q: "Bir projede riskin gerçekleşmesinin maliyeti (olumsuz ekonomik etkisi) projenin hangi evresinde en yüksektir?",
+                o: ["Başlangıç ve planlama aşamasında","Kavramsal tasarım aşamasında","İhtiyaçların belirlenmesi aşamasında","Projenin uygulanma aşamasının ortalarında ve sonlarına doğru","Risk belirleme (beyin fırtınası) aşamasında"],
+                c: 3, b: 3
+            },
+            {
+                q: "Aşağıdakilerden hangisi \"Risk Yönetimi Süreci\"nin dört temel adımından biri değildir?",
+                o: ["Risk Belirleme","Risk Ölçme","Kalite Kontrol","Riske Tepki Geliştirme","Risk Tepki Kontrolü"],
+                c: 2, b: 3
+            },
+            {
+                q: "Projenin mikro risklerini (spesifik alt detaylardaki riskleri) belirlemek ve hiçbir detayın gözden kaçmamasını sağlamak için kullanılan en etkili araç aşağıdakilerden hangisidir?",
+                o: ["İş Kırılım Yapısı (WBS)","Kazanılmış Değer Analizi","Gantt Şeması","Pareto Diyagramı","İnsan Kaynakları Planı"],
+                c: 0, b: 3
+            },
+            {
+                q: "Risk ölçüm matrisinde bir riskin önceliğini (Risk Değerini) belirlemek için aşağıdaki bileşenlerden hangileri birbiriyle çarpılır?",
+                o: ["Maliyet x Zaman x Kapsam","Etki x Olasılık x Belirlenememe","Standart Sapma x Süre x Bütçe","Kaynak x Kalite x Etki","Bolluk x Gecikme x Olasılık"],
+                c: 1, b: 3
+            },
+            {
+                q: "Sabit ödemeli sözleşmeler yaparak projedeki bir işi taşerona (alt yükleniciye) vermek ve böylece olası maliyet artışı riskinden kurtulmak, aşağıdaki riske tepki stratejilerinden hangisine örnektir?",
+                o: ["Riski Azaltma","Riski Kabul Etme","Riskten Kaçınma","Riski Transfer Etme","Riski Paylaştırma"],
+                c: 3, b: 3
+            },
+            {
+                q: "Çok büyük ölçekli araştırma-geliştirme (Ar-Ge) projelerinin (örneğin uçak üretimi) risklerini farklı şirketler veya ülkeler arasında ortaklaşa bölüşme stratejisine ne ad verilir?",
+                o: ["Riski Paylaştırma","Riski Transfer Etme","Riski Kabul Etme","Riskten Kaçınma","İhtiyat Planlaması"],
+                c: 0, b: 3
+            },
+            {
+                q: "Projede önceden tanımlanmış ve bilinen riskleri karşılamak için \"Bütçe Rezervi\" kullanılırken, önceden tanımlanamamış ve aniden ortaya çıkabilecek sürpriz riskleri karşılamak için hangi bütçe fonu kullanılır?",
+                o: ["Sabit Maliyet Fonu","Tampon Bütçe","Yönetim Rezervi","Kalite Bütçesi","Geri Ödeme Fonu"],
+                c: 2, b: 3
+            },
+            {
+                q: "Proje zaman çizelgesinde (takviminde) olası gecikmeleri telafi edebilmek amacıyla yüksek riskli faaliyetlerin sonuna eklenen koruyucu ekstra zamanlara ne ad verilir?",
+                o: ["Kritik Yol","Tampon Zaman","Yönetim Rezervi","Erken Bitiş","Gecikme (Lag)"],
+                c: 1, b: 3
+            },
+            {
+                q: "Bir projenin kalitesinin veya kapsamının düşürülmesi, zamanının zorla kısaltılması (çizelgenin sıkıştırılması) gibi durumlar öncelikli olarak hangi riskin ortaya çıkmasına neden olur?",
+                o: ["Siyasi Risk","Çevresel Risk","Döviz Kuru Riski","Çizelge ve Maliyet Riskleri","Enflasyon Riski"],
+                c: 3, b: 3
+            },
+
+            // ── Bölüm 4 (11-20) ──
+            {
+                q: "Modern kalite yönetiminin en temel prensiplerinden biri olan \"Önleme-Düzeltme\" yaklaşımı aşağıdakilerden hangisini savunur?",
+                o: ["Kaliteyi sadece projenin son aşamasında kontrol etmek yeterlidir.","Hataları önceden önlemenin maliyeti, hata oluştuktan sonra düzeltmenin maliyetinden her zaman daha düşüktür.","Kalite güvence departmanı kapatılarak tasarruf edilmelidir.","Kusurlu ürünleri müşteriye indirimli satmak düzeltmekten daha kârlıdır.","Hataları önlemek imkansızdır, bu yüzden sadece düzeltme bütçesi ayrılmalıdır."],
+                c: 1, b: 4
+            },
+            {
+                q: "Proje kalite yönetimi kapsamındaki üç temel süreç aşağıdakilerin hangisinde tam ve doğru olarak verilmiştir?",
+                o: ["Kapsam Belirleme - Risk Yönetimi - Kalite Kontrol","Planlama - İnsan Kaynakları - Altı Sigma","Kalite Planlama - Kalite Güvencesi - Kalite Kontrolü","Denetim - Tedarik - Bütçeleme","İş Kırılım Yapısı - Ağ Diyagramı - Kalite Planı"],
+                c: 2, b: 4
+            },
+            {
+                q: "Uygulanacak olan veya mevcut proje performansının, fikir üretmek ve standart oluşturmak amacıyla, örgüt içindeki veya dışındaki \"başarılı diğer projelerle karşılaştırılması\" tekniğine ne ad verilir?",
+                o: ["Kıyaslama (Benchmarking)","Fayda/Maliyet Analizi","İstatistiksel Örnekleme","Deney Tasarımı","Pareto Analizi"],
+                c: 0, b: 4
+            },
+            {
+                q: "Kalitenin sağlanmasında sorumlulukların tanımlandığı, ürünün kalite planında tasarlanan standartlara uygun olarak üretileceğini üretim sürecindeyken garanti altına almayı hedefleyen süreç hangisidir?",
+                o: ["Kalite Kontrol","Kalite Planlama","Kalite Metrikleri Oluşturma","Kalite Güvencesi","Riske Tepki Geliştirme"],
+                c: 3, b: 4
+            },
+            {
+                q: "Olayların sıklık veya önem sırasına göre dizildiği, \"büyük kayıplara neden olan küçük sorunların\" (örneğin sorunların %80'inin, sebeplerin %20'sinden kaynaklanması) belirlenmesine olanak sağlayan kalite kontrol aracı hangisidir?",
+                o: ["Kontrol Diyagramları","Altı Sigma","Pareto Analizi","Balık Kılçığı Çizelgesi","Akış Şeması"],
+                c: 2, b: 4
+            },
+            {
+                q: "Ishikawa Çizelgesi olarak da bilinen ve kalite sorunlarının altında yatan ana nedenleri (insan, makine, malzeme, yöntem vb.) görsel olarak ayrıştıran teknik aşağıdakilerden hangisidir?",
+                o: ["Sebep-Etki (Balık Kılçığı) Çizelgesi","Pareto Diyagramı","Gantt Şeması","Dağılım Grafiği","PERT Diyagramı"],
+                c: 0, b: 4
+            },
+            {
+                q: "Proje süreçlerindeki veya üretilen ürünlerdeki kusurları neredeyse tamamen ortadan kaldırmayı hedefleyen ve \"Milyonda 3.4 hata\" (kusur) toleransı ile çalışan dünyaca ünlü kalite yönetim aracı aşağıdakilerden hangisidir?",
+                o: ["ISO 9001","İki Sigma (2 Sigma)","PUKÖ Döngüsü","Yalın Üretim","Altı Sigma (6 Sigma)"],
+                c: 4, b: 4
+            },
+            {
+                q: "Bir üretim veya proje sürecinin dış etkenlerin müdahalesi olmadan \"kontrol altında\" olup olmadığını, değişkenliklerin belirli alt ve üst istatistiksel sınırlar içinde kalıp kalmadığını gösteren araç hangisidir?",
+                o: ["Kontrol Diyagramları","Organizasyon Şeması","İş Kırılım Yapısı (WBS)","Öğrenilen Dersler Dokümanı","Pareto Grafiği"],
+                c: 0, b: 4
+            },
+            {
+                q: "Aşağıdakilerden hangisi \"Kalite Planlama\" sürecinin doğrudan çıktılarından biri değildir?",
+                o: ["Kalite Yönetim Planı","Kalite Metrikleri","Süreç İyileştirme Planı","Kalite Kontrol Listeleri (Checklists)","Projenin Nakit Akış Tablosu"],
+                c: 4, b: 4
+            },
+            {
+                q: "Geleneksel kalite maliyeti yaklaşımının aksine, \"Toplam Kalite Yaklaşımı\" (TQM) felsefesinde hata oranını sıfıra yaklaştırmak (mükemmel kalite) için yapılan önleme maliyetleri hakkında aşağıdakilerden hangisi doğrudur?",
+                o: ["Önleme maliyetleri sonsuza kadar artar, bu yüzden sıfır hata hedeflenmemelidir.","Önleme maliyetleri tamamen gereksizdir.","Hatalar azaldıkça önleme maliyetleri belli bir noktadan sonra sabit kalır ve toplam maliyet dengelenir.","Önleme maliyeti daima hata düzeltme maliyetinden yüksektir.","Önleme maliyeti sadece müşteriden tahsil edilir."],
+                c: 2, b: 4
+            }
+        ];
+
+        let cur = 0, score = 0, picked = -1, done = false;
+        let ans = Array(Q.length).fill(null);
+        let shuf = Array(Q.length).fill(null);
+
+        function mix(arr, ci) {
+            const m = arr.map((v, i) => ({ v, i }));
+            for (let i = m.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [m[i], m[j]] = [m[j], m[i]];
+            }
+            return { s: m.map(x => x.v), nc: m.findIndex(x => x.i === ci) };
+        }
+
+        function show() {
+            const q = Q[cur];
+            let so, nc;
+
+            if (!shuf[cur]) {
+                const r = mix(q.o, q.c);
+                shuf[cur] = { s: r.s, nc: r.nc };
+                so = r.s; nc = r.nc;
+            } else {
+                so = shuf[cur].s; nc = shuf[cur].nc;
+            }
+
+            document.getElementById('headerSection').textContent = 'Bölüm ' + q.b;
+            document.getElementById('qNum').textContent = cur + 1;
+
+            const badge = document.getElementById('qBadge');
+            badge.textContent = 'Bölüm ' + q.b;
+            badge.className = 'q-badge ' + (q.b === 3 ? 'b1' : 'b2');
+
+            document.getElementById('qText').textContent = q.q;
+
+            const box = document.getElementById('qOpts');
+            box.innerHTML = '';
+
+            so.forEach((opt, i) => {
+                const d = document.createElement('div');
+                d.className = 'opt';
+
+                if (ans[cur] !== null) {
+                    d.classList.add('off');
+                    if (i === nc) d.classList.add('ok');
+                    else if (i === ans[cur] && i !== nc) d.classList.add('no');
+                } else {
+                    d.onclick = () => pick(i, nc);
+                }
+
+                if (i === ans[cur]) d.classList.add('sel');
+
+                d.innerHTML = `<span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+                box.appendChild(d);
+            });
+
+            const pct = Math.round(((cur + 1) / Q.length) * 100);
+            const fill = document.getElementById('pFill');
+            fill.style.width = pct + '%';
+            fill.className = 'progress-fill' + (pct > 0 ? ' active' : '');
+            document.getElementById('pText').textContent = (cur + 1) + '/' + Q.length;
+            document.getElementById('pPct').textContent = pct + '%';
+
+            document.getElementById('btnN').disabled = ans[cur] === null;
+            document.getElementById('btnP').disabled = cur === 0;
+        }
+
+        function pick(i, ci) {
+            if (done || ans[cur] !== null) return;
+            picked = i;
+            ans[cur] = i;
+            const opts = document.querySelectorAll('.opt');
+            opts.forEach(o => o.classList.remove('sel'));
+            opts[i].classList.add('sel');
+
+            setTimeout(() => {
+                done = true;
+                opts.forEach((o, idx) => {
+                    o.classList.add('off');
+                    if (idx === ci) o.classList.add('ok');
+                    else if (idx === picked && idx !== ci) o.classList.add('no');
+                });
+                if (picked === ci) score++;
+                document.getElementById('btnN').disabled = false;
+            }, 350);
+        }
+
+        function goNext() {
+            cur++;
+            if (cur < Q.length) { done = false; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            else results();
+        }
+
+        function goPrev() {
+            if (cur > 0) { cur--; done = ans[cur] !== null; show(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function results() {
+            document.getElementById('quizBox').classList.add('hidden');
+            document.getElementById('resBox').classList.remove('hidden');
+
+            const pct = Math.round((score / Q.length) * 100);
+            const wrong = Q.length - score;
+            const circle = document.getElementById('resCircle');
+
+            document.getElementById('resPct').textContent = pct + '%';
+            document.getElementById('sOk').textContent = score;
+            document.getElementById('sNo').textContent = wrong;
+            document.getElementById('sAll').textContent = Q.length;
+            document.getElementById('resDetail').textContent =
+                Q.length + ' sorudan ' + score + ' tanesini doğru cevapladınız.';
+
+            if (pct >= 90) { circle.className = 'res-circle ex'; document.getElementById('resTitle').textContent = 'Mükemmel!'; }
+            else if (pct >= 70) { circle.className = 'res-circle gd'; document.getElementById('resTitle').textContent = 'Çok İyi!'; }
+            else if (pct >= 50) { circle.className = 'res-circle av'; document.getElementById('resTitle').textContent = 'Fena Değil'; }
+            else { circle.className = 'res-circle pr'; document.getElementById('resTitle').textContent = 'Geliştirme Gerekli'; }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restart() {
+            cur = 0; score = 0; picked = -1; done = false;
+            ans = Array(Q.length).fill(null);
+            shuf = Array(Q.length).fill(null);
+            document.getElementById('resBox').classList.add('hidden');
+            document.getElementById('quizBox').classList.remove('hidden');
+            show();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        show();
+    </script>
+</body>
+</html>
